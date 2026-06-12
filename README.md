@@ -118,7 +118,7 @@ The current `pairtools parse` settings are:
 --min-mapq 20 --walks-policy 5unique --max-inter-align-gap 30
 ```
 
-These settings follow the general Dovetail processing strategy, with project-specific parameter choices.
+These settings follow the general Dovetail processing strategy.
 
 ## Main outputs
 
