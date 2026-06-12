@@ -1,6 +1,6 @@
 # Hi-C and Micro-C processing
 
-Nextflow workflow for documenting and reproducing the main Hi-C/Micro-C read processing steps used for the chromatin analyses in the article:
+Nextflow workflow for documenting and reproducing the main Hi-C/Micro-C read processing steps used for the chromatin processing in the article:
 
 **The Norway spruce and Scots pine genomes shed light on conifer genome innovation, organisation and climate adaptation**
 
