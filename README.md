@@ -8,7 +8,7 @@ The processing steps are based on the Dovetail Micro-C FASTQ-to-BAM documentatio
 
 https://dovetail-analysis.readthedocs.io/en/latest/data_processing/fastq_to_bam.html
 
-These steps were used for processing *Picea abies* and *Pinus sylvestris* Micro-C/Hi-C data. 
+The workflow follows the same general processing logic, with the addition of a merge step for datasets split across several sequencing lanes. This was needed for the very large *Picea abies* and *Pinus sylvestris* Hi-C/Micro-C datasets, where sufficient depth for 3D genome analysis required sequencing on the order of billions of read pairs. The workflow therefore maps each FASTQ pair separately with bwa mem, processes each alignment with pairtools, and then merges the parsed files before duplicate marking and final BAM/pairs generation. This avoids having to map all reads in one very large job, which would be impractical even on HPC systems.
 
 ## Repository structure
 
@@ -24,15 +24,13 @@ Hi-C_Micro-C_processing/
 
 ## Processing overview
 
-The workflow follows the main FASTQ-to-valid-pairs-BAM strategy described in the Dovetail Micro-C documentation.
-
 The main steps are:
 
 1. Align paired-end reads to the reference genome with `bwa mem`
 2. Convert SAM to BAM with `samtools view`
 3. Parse paired alignments with `pairtools parse`
 4. Sort parsed pairs with `pairtools sort`
-5. Merge parsed `.pairsam` files across input FASTQ pairs
+5. Merge parsed `.pairsam` files across input pairs
 6. Mark PCR duplicates with `pairtools dedup`
 7. Split the deduplicated `.pairsam` file into:
 
