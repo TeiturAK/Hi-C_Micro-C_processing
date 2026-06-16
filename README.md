@@ -145,6 +145,3 @@ where:
 * `mapped.PT.bam.csi` is the BAM index
 * `stats.txt` contains duplicate statistics from `pairtools dedup`
 
-## Notes
-
-For details on the upstream processing rationale and command structure, see the Dovetail documentation linked above.
