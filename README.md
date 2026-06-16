@@ -8,7 +8,7 @@ The processing steps are based on the Dovetail Micro-C FASTQ-to-BAM documentatio
 
 https://dovetail-analysis.readthedocs.io/en/latest/data_processing/fastq_to_bam.html
 
-The workflow follows the same general processing logic, with the addition of a merge step for datasets split across several sequencing lanes. This was needed for the very large *Picea abies* and *Pinus sylvestris* Hi-C/Micro-C datasets, where sufficient depth for 3D genome analysis required sequencing on the order of billions of read pairs. The workflow therefore maps each FASTQ pair separately with bwa mem, processes each alignment with pairtools, and then merges the parsed files before duplicate marking and final BAM/pairs generation. This avoids having to map all reads in one very large job, which would be impractical even on HPC systems.
+The workflow follows the same general processing logic, with the addition of a merge step for datasets split across several sequencing lanes. This was needed for the very large *Picea abies* and *Pinus sylvestris* Hi-C/Micro-C datasets, where sufficient depth for 3D genome analysis required sequencing on the order of billions of read pairs. The workflow therefore maps each FASTQ pair separately with bwa mem, processes each alignment with pairtools, and then merges the parsed files before duplicate marking and final BAM/pairs generation.
 
 ## Repository structure
 
