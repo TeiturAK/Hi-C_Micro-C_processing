@@ -4,11 +4,11 @@ Nextflow workflow for documenting and reproducing the main Hi-C/Micro-C read pro
 
 **The Norway spruce and Scots pine genomes shed light on conifer genome innovation, organisation and climate adaptation**
 
-The processing steps are based on the Dovetail Micro-C documentation:
+The processing steps are based on the Dovetail Micro-C FASTQ-to-BAM documentation:
 
 https://dovetail-analysis.readthedocs.io/en/latest/data_processing/fastq_to_bam.html
 
-These steps were used for processing *Picea abies* and *Pinus sylvestris* Hi-C/Micro-C data. 
+These steps were used for processing *Picea abies* and *Pinus sylvestris* Micro-C/Hi-C data. 
 
 ## Repository structure
 
@@ -62,13 +62,6 @@ For example:
 ```
 sampleA_1.fq.gz
 sampleA_2.fq.gz
-```
-
-or:
-
-```
-library1_1.fq.gz
-library1_2.fq.gz
 ```
 
 ## Running the workflow
@@ -157,7 +150,3 @@ where:
 ## Notes
 
 For details on the upstream processing rationale and command structure, see the Dovetail documentation linked above.
-
-## License
-
-This repository is licensed under the GPL-3.0 license.
